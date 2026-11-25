@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document</title>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+
+<body style="margin: 0">
+  <!-- Write your code below -->
+
+  <h3>Overall Ratings</h3>
+  <p>* <span id="one">0</span></p>
+  <p>** <span id="two">0</span></p>
+  <p>*** <span id="three">0</span></p>
+  <p>**** <span id="four">0</span></p>
+  <p>***** <span id="five">0</span></p>
+
+  <h3>Feedback Form</h3>
+  <form onsubmit="handleFormSubmit(event)">
+    <label for="name">Enter your Name:</label>
+    <input type="text" name="name" id="name"></input>
+
+    <label for="rating">Choose a Rating</label>
+    <select name="rating" id="rating">
+      <option value="1">1 Star</option>
+      <option value="2">2 Stars</option>
+      <option value="3">3 Stars</option>
+      <option value="4">4 Stars</option>
+      <option value="5">5 Stars</option>
+    </select>
+
+    <button type="submit" id="submit-btn">Submit Feedback</button>
+  </form>
+
+  <h3>All Feedbacks</h3>
+  <ul>
+  </ul>
+ 
+</body>
+<!-- Do not touch the below line. Write your javascript code in index.js-->
+<script src="app.js"></script>
+
+</html>
