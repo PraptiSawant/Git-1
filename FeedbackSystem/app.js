@@ -1,5 +1,4 @@
 
-
 const API_URL = "https://ca7a84765cb6fe7494e2.free.beeceptor.com/api/feedback";
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -46,6 +45,8 @@ function handleFormSubmit(event) {
     }
 
     updateRatingCounts();
+
+    event.target.reset();
 }
 
 
@@ -101,6 +102,9 @@ function editFeedback(id) {
         document.getElementById('rating').value = feedback.rating;
     });
 
+    
+    document.getElementById('submit-btn').textContent = 'Edit Feedback';
+
     sessionStorage.setItem('editingFeedbackId', id);
 }
 
@@ -108,8 +112,9 @@ function updateFeedback(id, updatedFeedback) {
     axios.put(`${API_URL}/${id}`, updatedFeedback)
         .then(response => {
             console.log('Feedback updated successfully:', response.data);
+            const li = document.getElementById(id);
+            li.firstChild.textContent = `${updatedFeedback.name} - ${updatedFeedback.rating} Stars`;
             sessionStorage.removeItem('editingFeedbackId');
-            displayAllFeedback();
         })
         .catch(error => {
             console.error('Error updating feedback:', error);
