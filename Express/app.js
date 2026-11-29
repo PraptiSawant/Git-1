@@ -1,6 +1,7 @@
 const express = require('express');
 const productRouter = require('./routes/products');
-const categoryRouter = require('./routes/categories')
+const categoryRouter = require('./routes/categories');
+const booksRouter = require('./routes/books')
 
 const app = express();
 
@@ -16,6 +17,8 @@ app.use((req,res,next) =>{
 
 app.use("/products", productRouter);
 app.use("/categories", categoryRouter);
+app.use("/books", booksRouter);
+
 
 app.use('/{*splat}', (req, res) => { res.status(404).send('<h1>404 - Page Not Found</h1>'); });
 
