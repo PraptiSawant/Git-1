@@ -7,6 +7,11 @@ app.get('/welcome/:username',(req,res) => {
     res.send(`Welcome ${req.params.username} your role is ${role}`);
 });
 
+app.use((req,res,next) =>{
+    console.log(`${req.method} request made to ${req.url}`);
+    next();
+});
+
 app.get('/products',(req,res) => {
     res.send("Here is the list of all products.");
 });
