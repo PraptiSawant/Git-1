@@ -2,6 +2,11 @@ const express = require('express');
 
 const app = express();
 
+app.get('/welcome/:username',(req,res) => {
+    const role = req.query.role;
+    res.send(`Welcome ${req.params.username} your role is ${role}`);
+});
+
 app.get('/products',(req,res) => {
     res.send("Here is the list of all products.");
 });
