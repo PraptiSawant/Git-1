@@ -10,7 +10,7 @@ app.get('/',(req,res) => {
 });
 
 app.use("/users", userRouter);
-app.use("/products", productRouter);
+app.use("/api/products", productRouter);
 app.use("/cart", cartRouter);
 
 app.use('/{*splat}', (req, res) => { res.status(404).send('<h1>404 - Page Not Found</h1>'); });

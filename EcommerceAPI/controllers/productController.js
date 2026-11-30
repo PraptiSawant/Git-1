@@ -1,8 +1,9 @@
-const productService = require('../services/productService')
+const productService = require('../services/productService');
+const path = require('path');
 
 const getAllProducts = (req,res) => {
-    const result = productService.fetchAllProducts();
-    res.send(result);
+    // const result = productService.fetchAllProducts();
+    res.sendFile(path.join(__dirname,"..","view","products.html"));
 };
 
 const addProduct = (req,res) => {
