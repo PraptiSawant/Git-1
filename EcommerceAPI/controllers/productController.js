@@ -7,8 +7,9 @@ const getAllProducts = (req,res) => {
 };
 
 const addProduct = (req,res) => {
-    const result = productService.createProduct(req.body);
-    res.send(result);
+    // const result = productService.createProduct(req.body);
+    // res.send(result);
+    res.status(201).json({ value : req.body.name });
 };
 
 const getProductById = (req,res) => {

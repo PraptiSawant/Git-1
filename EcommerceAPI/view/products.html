@@ -4,9 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="/js/product.js"></script>
 </head>
 <body>
-    <form>
+    <h1>Fetching all Products</h1>
+    <form onsubmit="onFormSubmit(event)">
         <label for="product">Product Name</label>
         <input type="text" id="product" name="productName">
         <button type="submit">Add Product</button>

@@ -9,6 +9,9 @@ app.get('/',(req,res) => {
     res.send(`Welcome to the Ecommece API!`);
 });
 
+app.use(express.static('public'));
+app.use(express.json());
+
 app.use("/users", userRouter);
 app.use("/api/products", productRouter);
 app.use("/cart", cartRouter);
