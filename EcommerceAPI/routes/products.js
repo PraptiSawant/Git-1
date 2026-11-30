@@ -5,8 +5,8 @@ const router = express.Router();
 
 router.get('/', productController.getAllProducts);
 
-router.post('/',productController.postProduct);
+router.post('/',productController.addProduct);
 
-router.get('/:id',productController.getProdById);
+router.get('/:id',productController.getProductById);
 
 module.exports = router;
