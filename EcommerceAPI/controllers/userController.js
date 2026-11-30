@@ -1,3 +1,5 @@
+const response = require('../utils/response');
+
 const getAllUsers = (req,res) => {
     res.send(`Fetching all users`);
 };
@@ -7,7 +9,20 @@ const addUser = (req,res) => {
 };
 
 const getUserById = (req,res) => {
-    res.send(`Fetching user with ID: ${req.params.id}`);
+    try{
+        
+        const id = req.params.id;
+        if (id === '0') {
+            let err = new Error('user not found');
+            err.statusCode = 404;
+            throw err;
+        }
+        res.send(`Fetching user with ID: ${id}`);
+    }
+    catch(err)
+    {
+        return response.errorHandler(res, err);
+    }
 };
 
 module.exports = {
