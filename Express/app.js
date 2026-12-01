@@ -13,27 +13,56 @@ const connection = mysql.createConnection({
     database:'testDB'
 });
 
-connection.connect((err) =>{
-    if(err)
-    {
-        console.log('Connection failed');
-        return;
-    }
 
-    console.log('Connection enabled.');
+const tableQueries = [
+  `CREATE TABLE IF NOT EXISTS users (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      name VARCHAR(100) NOT NULL,
+      email VARCHAR(100) NOT NULL UNIQUE
+  );`,
+  `CREATE TABLE IF NOT EXISTS buses (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      busNumber VARCHAR(50) NOT NULL UNIQUE,
+      totalSeats INT NOT NULL,
+      availableSeats INT NOT NULL
+  );`,
+  `CREATE TABLE IF NOT EXISTS bookings (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      seatNumber INT NOT NULL
+  );`,
+  `CREATE TABLE IF NOT EXISTS payments (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      amountPaid DECIMAL(10, 2) NOT NULL,
+      paymentStatus VARCHAR(20) NOT NULL
+  );`
+];
 
-    const creationQry = `create table user (ID INT AUTO_INCREMENT PRIMARY KEY, Name VARCHAR(20), Email VARCHAR(20));`;
+connection.connect((err) => {
+  if (err) {
+    console.log('Connection failed:', err.message);
+    return;
+  }
+  console.log('Connection enabled.');
 
-    connection.execute(creationQry, (err) => {
-        if(err)
-        {
-            console.log(err);
-            connection.end();
-            return;
-        }
-        console.log('Table Created.');
-    })
-})
+  let completed = 0;
+
+  tableQueries.forEach((query) => {
+    connection.execute(query, (err) => {
+      if (err) {
+        console.log('Error creating table:', err.message);
+      } else {
+        console.log('Table created or already exists.');
+      }
+
+      completed++;
+      if (completed === tableQueries.length) {
+        connection.end();
+        console.log('All queries finished. Connection closed.');
+      }
+    });
+  });
+});
+
 
 app.get('/welcome/:username',(req,res) => {
     const role = req.query.role;
