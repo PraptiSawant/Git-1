@@ -1,5 +1,23 @@
 const db = require('../utils/db-connection');
 
+const getAllUsers = (req,res) =>{
+    
+    const getQry = 'SELECT * FROM USERS';
+
+     db.execute(getQry, (err,result) => {
+        if(err)
+        {
+            console.log(err.message);
+            res.send(err.message);
+            db.end();
+            return;
+        }
+
+        console.log(result);
+        res.status(200).send(result);
+    });
+}
+
 const addUser = (req,res) => {
     const {name, email} = req.body;
     
@@ -70,5 +88,6 @@ const delUser = (req,res) =>{
 module.exports = {
     addUser,
     updateUser,
-    delUser
+    delUser,
+    getAllUsers
 }

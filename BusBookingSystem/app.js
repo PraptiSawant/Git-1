@@ -1,5 +1,6 @@
 const express = require('express');
 const userRouter = require('./routes/users');
+const busRouter = require('./routes/buses');
 const db = require('./utils/db-connection');
 
 const app = express();
@@ -12,7 +13,7 @@ app.get('/welcome/:username',(req,res) => {
 });
 
 app.use("/users", userRouter);
-
+app.use("/buses", busRouter);
 
 app.use('/{*splat}', (req, res) => { res.status(404).send('<h1>404 - Page Not Found</h1>'); });
 
