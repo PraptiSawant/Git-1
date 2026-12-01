@@ -1,9 +1,39 @@
 const express = require('express');
 const productRouter = require('./routes/products');
 const categoryRouter = require('./routes/categories');
-const booksRouter = require('./routes/books')
+const booksRouter = require('./routes/books');
+const mysql = require('mysql2');
 
 const app = express();
+
+const connection = mysql.createConnection({
+    host:'localhost',
+    user:'root',
+    password:'Mysql25',
+    database:'testDB'
+});
+
+connection.connect((err) =>{
+    if(err)
+    {
+        console.log('Connection failed');
+        return;
+    }
+
+    console.log('Connection enabled.');
+
+    const creationQry = `create table user (ID INT AUTO_INCREMENT PRIMARY KEY, Name VARCHAR(20), Email VARCHAR(20));`;
+
+    connection.execute(creationQry, (err) => {
+        if(err)
+        {
+            console.log(err);
+            connection.end();
+            return;
+        }
+        console.log('Table Created.');
+    })
+})
 
 app.get('/welcome/:username',(req,res) => {
     const role = req.query.role;
