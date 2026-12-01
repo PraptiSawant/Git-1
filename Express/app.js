@@ -3,6 +3,7 @@ const productRouter = require('./routes/products');
 const categoryRouter = require('./routes/categories');
 const booksRouter = require('./routes/books');
 const userRouter = require('./routes/users');
+const studentRouter = require('./routes/students');
 const db = require('./utils/db-connection');
 
 const app = express();
@@ -24,6 +25,9 @@ app.use("/categories", categoryRouter);
 app.use("/books", booksRouter);
 
 app.use("/users", userRouter);
+
+app.use("/students", studentRouter);
+
 
 
 app.use('/{*splat}', (req, res) => { res.status(404).send('<h1>404 - Page Not Found</h1>'); });
