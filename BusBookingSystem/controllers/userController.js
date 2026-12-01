@@ -1,40 +1,59 @@
 const db = require('../utils/db-connection');
+const User = require('../models/user');
 
-const getAllUsers = (req,res) =>{
+const getAllUsers = async (req,res) =>{
     
-    const getQry = 'SELECT * FROM USERS';
+    try {
+        // Find all users
+        const users = await User.findAll();
+        res.status(200).send(users);
+    }
+    catch(err)
+    {
+        console.log(err.message);
+    }
+    // const getQry = 'SELECT * FROM USERS';
 
-     db.execute(getQry, (err,result) => {
-        if(err)
-        {
-            console.log(err.message);
-            res.send(err.message);
-            db.end();
-            return;
-        }
+    //  db.execute(getQry, (err,result) => {
+    //     if(err)
+    //     {
+    //         console.log(err.message);
+    //         res.send(err.message);
+    //         db.end();
+    //         return;
+    //     }
 
-        console.log(result);
-        res.status(200).send(result);
-    });
+    //     console.log(result);
+    //     res.status(200).send(result);
+    // });
 }
 
-const addUser = (req,res) => {
-    const {name, email} = req.body;
-    
-    const insertQry = 'INSERT INTO USERS (name,email) VALUES (?,?)';
+const addUser = async (req,res) => {
 
-    db.execute(insertQry, [name,email], (err) => {
-        if(err)
-        {
-            console.log(err.message);
-            res.send(err.message);
-            db.end();
-            return;
-        }
-
-        console.log('Value has been inserted');
+    try{
+        
+        const {name, email} = req.body;
+        const user = await User.create({ name: name, email: email });
         res.status(200).send('Value has been inserted');
-    });
+    }
+    catch(err)
+    {
+        console.log(err.message);
+    }    
+    // const insertQry = 'INSERT INTO USERS (name,email) VALUES (?,?)';
+
+    // db.execute(insertQry, [name,email], (err) => {
+    //     if(err)
+    //     {
+    //         console.log(err.message);
+    //         res.send(err.message);
+    //         db.end();
+    //         return;
+    //     }
+
+    //     console.log('Value has been inserted');
+    //     res.status(200).send('Value has been inserted');
+    // });
 }
 
 const updateUser = (req,res) =>{

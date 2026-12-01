@@ -1,0 +1,28 @@
+const { DataTypes } = require('sequelize');
+const sequelize = require('../utils/db-connection');
+
+const Bus = sequelize.define('Buses', {
+  id: {
+    type: DataTypes.INTEGER,
+    primaryKey: true,
+    autoIncrement: true,
+    allowNull: false
+  },
+  busNumber: {
+    type: DataTypes.STRING,
+    allowNull: false,
+    unique: true
+  },
+  totalSeats: {
+    type: DataTypes.INTEGER,
+    allowNull: false
+  },
+  availableSeats: {
+    type: DataTypes.INTEGER,
+    allowNull: false
+  }
+},{
+    timestamps: false  
+});
+
+module.exports = Bus;

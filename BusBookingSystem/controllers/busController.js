@@ -1,39 +1,71 @@
-const db = require('../utils/db-connection');
+const bus = require('../models/buses');
+const { Op } = require('sequelize'); 
 
-const addBus = (req,res) => {
-    const {busNumber,totalSeats, availableSeats} = req.body;
-    
-    const insertQry = 'INSERT INTO BUses (busNumber,totalSeats, availableSeats) VALUES (?,?,?)';
+const addBus = async (req,res) => {
 
-    db.execute(insertQry, [busNumber,totalSeats, availableSeats], (err) => {
-        if(err)
-        {
-            console.log(err.message);
-            res.send(err.message);
-            db.end();
-            return;
-        }
+    try{
+        const { busNumber, totalSeats, availableSeats } = req.body;
 
-        console.log('Value has been inserted');
+        const newBus = await bus.create({
+        busNumber,
+        totalSeats,
+        availableSeats
+        });
+
         res.status(200).send('Value has been inserted');
-    });
+
+    }
+    catch(err)
+    {
+        console.log(err.message);
+    }
+    
+    // const insertQry = 'INSERT INTO BUses (busNumber,totalSeats, availableSeats) VALUES (?,?,?)';
+
+    // db.execute(insertQry, [busNumber,totalSeats, availableSeats], (err) => {
+    //     if(err)
+    //     {
+    //         console.log(err.message);
+    //         res.send(err.message);
+    //         db.end();
+    //         return;
+    //     }
+
+    //     console.log('Value has been inserted');
+    //     res.status(200).send('Value has been inserted');
+    // });
 }
 
-const getAvialableSeats = (req,res) =>{
-    const getQry = 'SELECT * FROM BUSES where availableSeats >= ?';
+const getAvialableSeats = async (req,res) =>{
 
-     db.execute(getQry, [req.params.seats], (err,result) => {
-        if(err)
-        {
-            console.log(err.message);
-            res.send(err.message);
-            db.end();
-            return;
-        }
+    try {
+        const buses = await bus.findAll({
+            where :{
+                availableSeats:{
+                    [Op.gt]:Number(req.params.seats)
+                }
+            }
+        });
+        res.status(200).json(buses);
+    }
+    catch(err)
+    {
+        console.log(err.message);
+    }
+//     const getQry = 'SELECT * FROM BUSES where availableSeats >= ?';
 
-        console.log(result);
-        res.status(200).send(result);
-    });
+//      db.execute(getQry, [req.params.seats], (err,result) => {
+//         if(err)
+//         {
+//             console.log(err.message);
+//             res.send(err.message);
+//             db.end();
+//             return;
+//         }
+
+//         console.log(result);
+//         res.status(200).send(result);
+//     });
 }
 
 
