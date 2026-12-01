@@ -1,0 +1,74 @@
+const db = require('../utils/db-connection');
+
+const addUser = (req,res) => {
+    const {name, email} = req.body;
+    
+    const insertQry = 'INSERT INTO USERS (name,email) VALUES (?,?)';
+
+    db.execute(insertQry, [name,email], (err) => {
+        if(err)
+        {
+            console.log(err.message);
+            res.send(err.message);
+            db.end();
+            return;
+        }
+
+        console.log('Value has been inserted');
+        res.status(200).send('Value has been inserted');
+    });
+}
+
+const updateUser = (req,res) =>{
+    const id = req.params.id;
+    const {name, email} = req.body;
+
+    const updateQry = 'UPDATE users Set name = ? , email = ? where id = ?';
+
+    db.execute(updateQry, [name,email,id], (err,res) => {
+        if(err)
+        {
+            console.log(err.message);
+            res.send(err.message);
+            db.end();
+            return;
+        }
+
+        if(res.affectedRows == 0)
+        {
+            res.status(404).send('user not found');
+        }
+
+        console.log('Value has been updated');
+        res.status(200).send('Value has been updated');
+    });
+
+}
+
+const delUser = (req,res) =>{
+    const id = req.params.id;
+
+    const delQry = 'DELETE FROM users where id = ?';
+
+    db.execute(delQry, [id], (err) => {
+        if(err)
+        {
+            console.log(err.message);
+            res.send(err.message);
+            db.end();
+            return;
+        }
+
+        console.log('Value has been delted');
+        res.status(200).send('Value has been delted');
+    });
+
+}
+
+
+
+module.exports = {
+    addUser,
+    updateUser,
+    delUser
+}
