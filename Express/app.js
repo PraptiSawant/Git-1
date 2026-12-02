@@ -4,6 +4,8 @@ const categoryRouter = require('./routes/categories');
 const booksRouter = require('./routes/books');
 const userRouter = require('./routes/users');
 const studentRouter = require('./routes/students');
+const courseRouter = require('./routes/course');
+
 const db = require('./utils/db-connection');
 require('./models')
 
@@ -28,6 +30,8 @@ app.use("/books", booksRouter);
 app.use("/users", userRouter);
 
 app.use("/students", studentRouter);
+app.use("/course", courseRouter);
+
 
 db.sync({alter:true}).then(() => {
     app.listen(3000, () => {
