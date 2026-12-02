@@ -1,10 +1,19 @@
 const db = require('../utils/db-connection');
-const Student = require('../models/students')
+const Student = require('../models/students');
+const Department = require('../models/departments');
+
 
 const addStudent = async (req,res) => {
     try{
-        const {name, email, age} = req.body;
-        const stu = await Student.create({ name: name, email: email, age : age });
+        
+        const { departmentId, ...studentData } = req.body;
+
+        const department = await Department.findByPk(departmentId);
+        if (!department) {
+            return res.status(404).json({ message: 'Department not found' });
+        }
+
+        const stu = await department.createStudent(studentData);
         console.log("Entry added:", stu.id);
         
         res.status(200).send('Value has been inserted');
@@ -113,22 +122,35 @@ const delStudent = async (req,res) =>{
 }
 
 
-const getAll = (req,res) =>{
+const getAll = async (req,res) =>{
+
+    try{
+
+        const students = await Student.findAll({
+            include : [{model: Department, attributes : ['name']}]
+        });
+
+        res.json(students);
+    }
+    catch(err)
+    {
+        console.log(err.message);
+    }
     
-    const getQry = 'SELECT * FROM students';
+    // const getQry = 'SELECT * FROM students';
 
-     db.execute(getQry, (err,result) => {
-        if(err)
-        {
-            console.log(err.message);
-            res.send(err.message);
-            db.end();
-            return;
-        }
+    //  db.execute(getQry, (err,result) => {
+    //     if(err)
+    //     {
+    //         console.log(err.message);
+    //         res.send(err.message);
+    //         db.end();
+    //         return;
+    //     }
 
-        console.log(result);
-        res.status(200).send(result);
-    });
+    //     console.log(result);
+    //     res.status(200).send(result);
+    // });
 }
 
 const getStudentById = (req,res) =>{
