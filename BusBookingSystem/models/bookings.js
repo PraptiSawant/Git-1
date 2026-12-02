@@ -12,7 +12,8 @@ const Booking = sequelize.define('Bookings', {
     type: DataTypes.INTEGER, 
     allowNull: false
   }
-},{
+},
+{
     timestamps: false   
 });
 

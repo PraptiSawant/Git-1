@@ -1,7 +1,10 @@
 const express = require('express');
 const userRouter = require('./routes/users');
 const busRouter = require('./routes/buses');
+const bookingRouter = require('./routes/booking');
 const db = require('./utils/db-connection');
+
+require('./models');
 
 const app = express();
 
@@ -14,13 +17,14 @@ app.get('/welcome/:username',(req,res) => {
 
 app.use("/users", userRouter);
 app.use("/buses", busRouter);
+app.use("/booking", bookingRouter);
 
-db.sync().then(() => {
+db.sync({alter:true}).then(() => {
     app.listen(3000, () => {
-    console.log('Server is running on http://localhost:3000');
+        console.log('Server is running on http://localhost:3000');
+    });
+}).catch((err) => {
+    console.error('Sync error:', err);
 });
-}).catch(() => {
-
-})
 
 app.use('/{*splat}', (req, res) => { res.status(404).send('<h1>404 - Page Not Found</h1>'); });

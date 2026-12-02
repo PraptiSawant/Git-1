@@ -1,5 +1,7 @@
 const db = require('../utils/db-connection');
 const User = require('../models/user');
+const Booking = require('../models/bookings');
+const { Bus } = require('../models');
 
 const getAllUsers = async (req,res) =>{
     
@@ -102,11 +104,34 @@ const delUser = (req,res) =>{
 
 }
 
+const getAllBookingsUser = async (req,res) => {
+    try {
+        // Find all users
+        const userId = req.params.id;
 
+        const bookings = await Booking.findAll({
+            where:{
+                UserId : userId
+            },
+            attributes: ['id', 'seatNumber'],
+            include : [
+                {model:Bus,
+                attributes: ['busNumber']
+            }]
+        });
+
+        res.status(200).json(bookings);
+    }
+    catch(err)
+    {
+        console.log(err.message);
+    }
+};
 
 module.exports = {
     addUser,
     updateUser,
     delUser,
-    getAllUsers
+    getAllUsers,
+    getAllBookingsUser
 }
