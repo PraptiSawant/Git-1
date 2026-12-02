@@ -6,5 +6,6 @@ const expenseController = require('../controller/expenseController')
 router.post('/', expenseController.addExpense);
 router.get('/', expenseController.getExpenses);
 router.delete('/:id', expenseController.deleteExpense);
+router.put('/:id', expenseController.editExpense);
 
 module.exports = router;

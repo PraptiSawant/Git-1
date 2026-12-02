@@ -39,9 +39,36 @@ const deleteExpense = async (req,res) =>{
     }
 };
 
+const editExpense = async (req,res) =>{
+    try{
+        console.log("Reach controller");
+        console.log("ID:", req.params.id);
+        console.log("Body:", req.body);
+        const { amount, description, category} = req.body;
+        const editCount = await expense.update(
+            {
+                amount : amount,
+                desc: description,
+                category:category
+            },
+            {
+            where: {
+                id: req.params.id
+            }
+        });
+        if (editCount === 0) {
+            return res.status(404).json({ message: 'Expense was not update' });
+        }
+        res.status(200).json({ message: 'Expense updated successfully' });
+    }
+    catch(err){
+        res.send(err);
+    }
+};
 
 module.exports = {
     addExpense,
     getExpenses,
-    deleteExpense
+    deleteExpense,
+    editExpense
 }

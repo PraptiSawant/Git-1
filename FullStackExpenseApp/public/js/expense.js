@@ -18,14 +18,19 @@ function handleSubmitForm(e)
         category
     };
 
-    axios.post('http://localhost:3000/expenses', expense).then((res) =>{
+    if(sessionStorage.getItem('editingExpenseId')) {
+        updateExpense(sessionStorage.getItem('editingExpenseId'), expense);
+        document.getElementById('submit-btn').textContent = 'Add Expense';
+    } else {
+
+        axios.post('http://localhost:3000/expenses', expense).then((res) =>{
         console.log("Value Returned:"+ res.data.newExpense);
         displayExpense(res.data.newExpense);
     })
     .catch((err) => {
         console.log(err);
     });
-
+    }
     e.target.reset();
 }
 
@@ -76,6 +81,13 @@ function displayExpenses()
             del.addEventListener("click", () =>{
                 deleteExpense(li,element);
             });
+
+            const edit = li.querySelector('.edit-btn');
+
+            edit.addEventListener("click", () =>{
+                editExpense(element);
+            });
+
             ul.append(li);
         });
     })
@@ -90,6 +102,37 @@ function deleteExpense(li,expense)
         if (res.status === 200 || res.status === 204) {
                 console.log('User deleted:', res.data);
                 li.remove(); 
+        } 
+    })
+    .catch((err) => {
+        console.log(err);
+    });
+}
+
+function editExpense(expense) {
+    document.getElementById('amt').value = expense.amount;
+    document.getElementById('desc').value = expense.desc;
+    document.getElementById('category').value = expense.category;
+
+    sessionStorage.setItem('editingExpenseId', expense.id);
+
+    document.getElementById('submit-btn').textContent = 'Update Expense';
+}
+
+
+function updateExpense(id, updatedExpenseObj) {
+    axios.put(`http://localhost:3000/expenses/${id}`, updatedExpenseObj).then((res) => {
+        if (res.status === 200 || res.status === 204) {
+                const li = document.getElementById(id);
+                
+                    
+    const formattedAmount = Number(updatedExpenseObj.amount).toLocaleString('en-IN', {
+    style: 'currency',
+    currency: 'INR',
+    maximumFractionDigits: 2
+});
+                li.firstChild.textContent = `${formattedAmount} ${updatedExpenseObj.description} ${updatedExpenseObj.category}`;
+                sessionStorage.removeItem('editingExpenseId');
         } 
     })
     .catch((err) => {
