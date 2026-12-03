@@ -1,4 +1,5 @@
 const player = require('../models/player');
+const { Op } = require('sequelize');
 
 const addPlayer = async (req,res) => {
    try {
@@ -44,6 +45,36 @@ const addPlayer = async (req,res) => {
   }
 }
 
+const searchPlayer = async (req,res) => {
+    try{
+
+        const name = req.params.name;
+
+        const foundPlayer = await player.findOne({
+        where: {
+            name: {
+            [Op.like]: `%${name}%` 
+            }
+        }
+        });
+
+        if (!foundPlayer) {
+        return res.status(200).json({ message: 'Player not found' });
+        }
+
+        res.status(200).json(foundPlayer);
+
+    }
+    catch (error) {
+    console.error('Error searching player:', error);
+    res.status(500).json({
+      message: 'Failed to search player',
+      error: error.message
+    });
+  }
+}
+
 module.exports = {
-    addPlayer
+    addPlayer,
+    searchPlayer
 }
