@@ -17,9 +17,19 @@ async function handleFormSubmit(event) {
       };
 
       try {
+
+    if (editPlayerId) {
+      await axios.put(`http://localhost:3000/players/${editPlayerId}`, playerData);
+      alert('Player updated successfully!');
+      editPlayerId = null;
+      document.querySelector('.btn-submit').textContent = 'Submit';
+      handleSearch();
+    } 
+    else {
         const response = await axios.post('http://localhost:3000/players', playerData);
         console.log('Player saved:', response.data);
         alert('Player added successfully!');
+    }
       } 
       catch (error) {
         console.error('Error adding player:', error);
@@ -63,4 +73,29 @@ async function handleSearch() {
     document.getElementById('playerDetails').style.display = 'none';
     alert('Player not found!');
   }
+}
+
+
+let editPlayerId = null; 
+
+function populateFormForEdit() {
+  if (!currentPlayer) return;
+
+  const form = document.getElementById('playerForm');
+  form.name.value = currentPlayer.name;
+  form.dob.value = currentPlayer.dob;
+  form.photoUrl.value = currentPlayer.photoUrl;
+  form.birthplace.value = currentPlayer.birthplace;
+  form.career.value = currentPlayer.career;
+  form.matches.value = currentPlayer.matches;
+  form.score.value = currentPlayer.score;
+  form.fifties.value = currentPlayer.fifties;
+  form.centuries.value = currentPlayer.centuries;
+  form.wickets.value = currentPlayer.wickets;
+  form.average.value = currentPlayer.average;
+
+  editPlayerId = currentPlayer.id;
+  document.querySelector('.btn-submit').textContent = 'Update Player';
+
+  window.location.hash = '#playerForm';
 }
