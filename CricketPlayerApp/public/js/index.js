@@ -57,6 +57,7 @@ async function handleSearch() {
     document.getElementById('profileCareer').textContent = player.career;
 
     document.getElementById('playerDetails').style.display = 'block';
+    document.getElementById('playerDetails').scrollIntoView({ behavior: 'smooth', block: 'start' })
   } catch (error) {
     console.error('Error searching player:', error);
     document.getElementById('playerDetails').style.display = 'none';

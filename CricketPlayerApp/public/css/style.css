@@ -1,0 +1,173 @@
+body
+{
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 15px;
+    margin: 0;
+    background-color:rgba(221, 216, 216, 0);
+}
+
+.form-container
+{
+    background-color: white;
+    padding: 25px 30px;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+       width: 100%;
+      max-width: 450px;
+      box-sizing: border-box;
+}
+
+h2 {
+    text-align: center;
+}
+
+   .form-group {
+      margin-bottom: 15px;
+    }
+
+label 
+{
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #333;
+    font-size: 14px;
+}
+
+input,textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+      box-sizing: border-box;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.btn-submit {
+    display: block;
+    margin: 20px auto 0;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.search-wrapper{
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 30px;
+}
+
+   .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-right: 20px;
+    }
+
+    .search-box input {
+      width: 220px;
+      padding: 8px 10px;
+      border: 1.5px solid #333;
+      border-radius: 3px;
+      font-size: 14px;
+      background-color: #fff;
+    }
+
+    .btn-search {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 9px 18px;
+      font-size: 14px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+.player-details-container {
+      width: 100%;
+      margin-top: 25px;
+      padding: 20px;
+      box-sizing: border-box;
+      display: none;
+    }
+
+       .profile-header {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 10px;
+    }
+
+      .btn-edit {
+      background-color: #c83228;
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      font-size: 14px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    .profile-body {
+      display: flex;
+      gap: 40px;
+      align-items: flex-start;
+    }
+
+    .profile-left {
+      width: 240px;
+      flex-shrink: 0;
+    }
+
+    .player-photo {
+      width: 100px;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .player-name,
+    .player-dob {
+      font-weight: bold;
+      font-size: 13px;
+      margin: 6px 0;
+      color: #222;
+    }
+
+    .info-heading {
+      font-size: 16px;
+      margin: 22px 0 12px;
+      color: #111;
+    }
+
+    .stat-item {
+      font-size: 12px;
+      margin: 10px 0;
+      color: #222;
+    }
+
+    .profile-right {
+      flex: 1;
+      padding-top: 160px;
+    }
+
+    .career-text {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #222;
+      margin: 0;
+    }
+
