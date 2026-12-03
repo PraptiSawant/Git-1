@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CricBuzz</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="/js/index.js"></script>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="form-container">
+    <h2>Player Information</h2>
+    <form id="playerForm" onsubmit="handleFormSubmit(event)">
+      <div class="form-group">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="dob">Date of Birth:</label>
+        <input type="text" id="dob" name="dob" required>
+      </div>
+
+      <div class="form-group">
+        <label for="photoUrl">Photo Url:</label>
+        <input type="url" id="photoUrl" name="photoUrl" required>
+      </div>
+
+      <div class="form-group">
+        <label for="birthplace">Birthplace:</label>
+        <input type="text" id="birthplace" name="birthplace" required>
+      </div>
+
+      <div class="form-group">
+        <label for="career">Career:</label>
+        <textarea id="career" name="career" required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="matches">Number of Matches:</label>
+        <input type="number" id="matches" name="matches" required>
+      </div>
+
+      <div class="form-group">
+        <label for="score">Score:</label>
+        <input type="number" id="score" name="score" required>
+      </div>
+
+      <div class="form-group">
+        <label for="fifties">Fifties:</label>
+        <input type="number" id="fifties" name="fifties" required>
+      </div>
+
+      <div class="form-group">
+        <label for="centuries">Centuries:</label>
+        <input type="number" id="centuries" name="centuries" required>
+      </div>
+
+      <div class="form-group">
+        <label for="wickets">Wickets:</label>
+        <input type="number" id="wickets" name="wickets" required>
+      </div>
+
+      <div class="form-group">
+        <label for="average">Average:</label>
+        <input type="number" step="any" id="average" name="average" required>
+      </div>
+
+      <button type="submit" class="btn-submit">Submit</button>
+    </form>
+  </div>
+
+  <div class="search-wrapper">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search a Player">
+      <button type="button" class="btn-search" onclick="handleSearch()">Search</button>
+    </div>
+  </div>
+
+  <div id="playerDetails" class="player-details-container">
+  <div class="profile-header">
+    <button type="button" class="btn-edit" onclick="populateFormForEdit()">Edit Player</button>
+  </div>
+
+  <div class="profile-body">
+    <div class="profile-left">
+      <img id="profilePhoto" src="" alt="Player Photo" class="player-photo">
+      <p id="profileName" class="player-name"></p>
+      <p id="profileDob" class="player-dob"></p>
+
+      <h3 class="info-heading">Personal information</h3>
+      <p class="stat-item"><strong>Birthplace :</strong> <span id="profileBirthplace"></span></p>
+      <p class="stat-item"><strong>No of Matches :</strong> <span id="profileMatches"></span></p>
+      <p class="stat-item"><strong>Runs :</strong> <span id="profileScore"></span></p>
+      <p class="stat-item"><strong>No of fifties :</strong> <span id="profileFifties"></span></p>
+      <p class="stat-item"><strong>No of centuries :</strong> <span id="profileCenturies"></span></p>
+      <p class="stat-item"><strong>Wickets :</strong> <span id="profileWickets"></span></p>
+      <p class="stat-item"><strong>Average :</strong> <span id="profileAverage"></span></p>
+    </div>
+
+    <div class="profile-right">
+      <p id="profileCareer" class="career-text"></p>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
