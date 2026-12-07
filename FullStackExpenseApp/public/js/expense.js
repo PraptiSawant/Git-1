@@ -25,36 +25,13 @@ function handleSubmitForm(e)
 
         axios.post('http://localhost:3000/expenses', expense).then((res) =>{
         console.log("Value Returned:"+ res.data.newExpense);
-        displayExpense(res.data.newExpense);
+        displayExpenses();
     })
     .catch((err) => {
         console.log(err);
     });
     }
     e.target.reset();
-}
-
-
-function displayExpense(expense)
-{
-    const ul = document.querySelector('ul');
-    
-    const li = document.createElement('li');
-    li.id = expense.id;
-    
-    const formattedAmount = Number(expense.amount).toLocaleString('en-IN', {
-    style: 'currency',
-    currency: 'INR',
-    maximumFractionDigits: 2
-});
-    li.innerHTML = `${formattedAmount} - ${expense.desc} - ${expense.category} <button class="delete-btn">Delete Expense</button> <button class="edit-btn">Edit Expense</button>`;
-
-    const del = li.querySelector('.delete-btn');
-
-    del.addEventListener("click", () =>{
-        deleteExpense(li,element);
-    });
-    ul.append(li);
 }
 
 function displayExpenses()
